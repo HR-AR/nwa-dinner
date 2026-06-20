@@ -3,62 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Date Night In — Just Us Two (Fri Jun 19)</title>
+<title>Us Two — NWA Dinner & Festivals</title>
 <style>
   :root{
     --bg:#100c10; --card:#1b151c; --card2:#241c26; --ink:#f6eef3; --mut:#b6a6b4;
     --line:#352a37; --green:#4bd9a0; --amber:#ffb23e; --accent:#ff5d7d; --gold:#ffd27a;
-    --pill:#2a2030;
+    --pill:#2a2030; --blue:#7fb2ff;
   }
   *{box-sizing:border-box}
   body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#241522 0%,var(--bg) 60%);
     color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     -webkit-font-smoothing:antialiased;line-height:1.45;padding:0 0 48px}
-  .wrap{max-width:880px;margin:0 auto;padding:22px 16px}
-  header h1{font-size:1.7rem;margin:0 0 4px;letter-spacing:-.02em}
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px}
+  header h1{font-size:1.6rem;margin:0 0 4px;letter-spacing:-.02em}
   header p{margin:2px 0;color:var(--mut);font-size:.92rem}
-  .stamp{display:inline-block;margin-top:9px;font-size:.78rem;color:var(--mut);
+  .stamp{display:inline-block;margin-top:8px;font-size:.78rem;color:var(--mut);
     background:var(--pill);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
-  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  /* tab bar */
+  .tabbar{display:flex;gap:8px;margin:14px 0 2px;position:sticky;top:0;z-index:5;
+    background:linear-gradient(#100c10,#100c10ee);padding:10px 0}
+  .tabbtn{flex:1;cursor:pointer;font-size:.95rem;font-weight:700;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);padding:12px;border-radius:12px;letter-spacing:-.01em}
+  .tabbtn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tab-panel[hidden]{display:none}
+  /* chips */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
   .chip{cursor:pointer;font-size:.82rem;color:var(--ink);background:var(--pill);
     border:1px solid var(--line);padding:7px 13px;border-radius:999px;user-select:none}
   .chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  /* cards */
   .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
   @media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
     display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden}
   .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  .name{font-size:1.15rem;font-weight:700;letter-spacing:-.01em;margin:0}
+  .name{font-size:1.12rem;font-weight:700;letter-spacing:-.01em;margin:0}
   .cuisine{color:var(--mut);font-size:.82rem;margin-top:2px}
   .status{font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
   .deliv{background:rgba(75,217,160,.13);color:var(--green);border:1px solid rgba(75,217,160,.35)}
   .pick{background:rgba(255,210,122,.12);color:var(--gold);border:1px solid rgba(255,210,122,.35)}
   .soon{background:rgba(255,178,62,.13);color:var(--amber);border:1px solid rgba(255,178,62,.4)}
   .tags{display:flex;flex-wrap:wrap;gap:6px}
-  .tag{font-size:.7rem;color:var(--mut);background:var(--card2);border:1px solid var(--line);
-    padding:3px 8px;border-radius:6px}
+  .tag{font-size:.7rem;color:var(--mut);background:var(--card2);border:1px solid var(--line);padding:3px 8px;border-radius:6px}
   .tag.star{color:#1a1116;background:var(--gold);border-color:var(--gold);font-weight:700}
+  .tag.free{color:#bfe9cf;border-color:#2f5d48}
   .row{font-size:.9rem}.row b{color:var(--ink)}.row span{color:var(--mut)}
-  .order{font-size:.9rem;color:#e7d8e2;background:var(--card2);border-left:3px solid var(--accent);
-    padding:8px 11px;border-radius:8px}
+  .order{font-size:.9rem;color:#e7d8e2;background:var(--card2);border-left:3px solid var(--accent);padding:8px 11px;border-radius:8px}
   .note{font-size:.8rem;color:var(--amber)}
   .review{font-size:.82rem;color:var(--mut);font-style:italic}
   .preg{font-size:.76rem;color:#bfe9cf}
   .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-  .btn{flex:1 1 auto;text-align:center;text-decoration:none;font-size:.84rem;font-weight:600;
-    padding:10px 12px;border-radius:10px;border:1px solid var(--line);color:var(--ink);
-    background:var(--card2);min-width:84px}
+  .btn{flex:1 1 auto;text-align:center;text-decoration:none;font-size:.84rem;font-weight:600;padding:10px 12px;
+    border-radius:10px;border:1px solid var(--line);color:var(--ink);background:var(--card2);min-width:84px}
   .btn.call{background:var(--accent);border-color:var(--accent);color:#fff}
   .btn.ig{background:#2a2230;border-color:#54324a;color:#f6c9e6}
-  .ribbon{position:absolute;top:0;right:0;background:var(--gold);color:#1a1116;font-size:.66rem;
-    font-weight:800;padding:4px 12px;border-bottom-left-radius:10px;letter-spacing:.04em}
-  footer{max-width:880px;margin:26px auto 0;padding:14px 16px;color:var(--mut);font-size:.76rem;
-    border-top:1px solid var(--line)}
+  .ribbon{position:absolute;top:0;right:0;background:var(--gold);color:#1a1116;font-size:.66rem;font-weight:800;
+    padding:4px 12px;border-bottom-left-radius:10px;letter-spacing:.04em}
+  /* festival list */
+  .month{margin:22px 0 4px;font-size:1.05rem;font-weight:800;color:var(--gold);letter-spacing:.01em;
+    border-bottom:1px solid var(--line);padding-bottom:6px}
+  .ev{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px}
+  .ev.carnival{border-color:#6a531f;background:linear-gradient(180deg,#211a16,#1b151c)}
+  .date{flex:0 0 64px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:10px;
+    padding:8px 4px;align-self:flex-start}
+  .date .d{font-size:1.15rem;font-weight:800;line-height:1}.date .m{font-size:.66rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+  .ev .body{flex:1;min-width:0}
+  .ev .h{font-size:1.02rem;font-weight:700;margin:0 0 2px}
+  .ev .loc{font-size:.8rem;color:var(--mut);margin-bottom:5px}
+  .ev .desc{font-size:.86rem;color:#ddd0d9;margin-bottom:7px}
+  .ev a{color:var(--accent);text-decoration:none;font-size:.82rem;font-weight:600}
+  footer{max-width:880px;margin:24px auto 0;padding:14px 16px;color:var(--mut);font-size:.76rem;border-top:1px solid var(--line)}
   footer b{color:#e7d3e0}
 </style>
 </head>
 <body>
 <div class="wrap">
+
+  <div class="tabbar">
+    <button class="tabbtn active" data-tab="dine">🍷 Date Night</button>
+    <button class="tabbtn" data-tab="fest">🎡 Festivals &amp; Carnivals</button>
+  </div>
+
+  <!-- ============ TAB 1: DATE NIGHT ============ -->
+  <section class="tab-panel" id="dine">
   <header>
     <h1>🍷 Date Night In — Just Us Two</h1>
     <p>Friday, June 19 · pickup or delivery to 72758 · the must-trys, highest-rated · no kids, no cooking 💕</p>
@@ -75,145 +102,227 @@
 
   <div class="grid" id="grid">
 
-    <!-- ARKANSEOUL -->
     <div class="card" data-cat="deliv craving">
       <span class="ribbon">★ 4.6 · TOP RATED</span>
-      <div class="top">
-        <div>
-          <p class="name">Arkanseoul</p>
-          <p class="cuisine">Korean · Bentonville (~16 min)</p>
-        </div>
-        <span class="status soon">Closes 8 — order now</span>
-      </div>
+      <div class="top"><div><p class="name">Arkanseoul</p><p class="cuisine">Korean · Bentonville (~16 min)</p></div>
+        <span class="status soon">Closes 8 — order now</span></div>
       <div class="tags"><span class="tag star">must-try</span><span class="tag">delivers (DoorDash)</span><span class="tag">"best fried chicken in NWA"</span></div>
       <div class="row"><b>~$40–55</b> <span>for two</span></div>
       <div class="order"><b>For two:</b> 1 Korean fried chicken (½ soy-garlic, ½ spicy) · 1 bulgogi rice bowl · pork mandu to share · house kimchi</div>
       <div class="review">"Best fried chicken — of any kind — I've had in NWA." Crispy, glazed, addictive.</div>
       <div class="preg">✓ Cooked-through. Keep the tteokbokki mild if you add it.</div>
-      <div class="btns">
-        <a class="btn call" href="tel:+14792509835">Call (479) 250-9835</a>
+      <div class="btns"><a class="btn call" href="tel:+14792509835">Call</a>
         <a class="btn" href="https://www.doordash.com/store/arkanseoul-bentonville-29509651/" target="_blank" rel="noopener">DoorDash</a>
-        <a class="btn ig" href="https://www.instagram.com/arkanseoul/" target="_blank" rel="noopener">📷</a>
-      </div>
+        <a class="btn ig" href="https://www.instagram.com/arkanseoul/" target="_blank" rel="noopener">📷</a></div>
     </div>
 
-    <!-- YEYO'S -->
     <div class="card" data-cat="deliv cozy craving">
       <span class="ribbon">★ 4.4 · JAMES BEARD</span>
-      <div class="top">
-        <div>
-          <p class="name">Yeyo's — El Alma de Mexico</p>
-          <p class="cuisine">Mexican · Bentonville 8th St Market (~17 min)</p>
-        </div>
-        <span class="status deliv">Delivers · til 10 PM</span>
-      </div>
+      <div class="top"><div><p class="name">Yeyo's — El Alma de Mexico</p><p class="cuisine">Mexican · Bentonville 8th St Market (~17 min)</p></div>
+        <span class="status deliv">Delivers · til 10 PM</span></div>
       <div class="tags"><span class="tag star">must-try</span><span class="tag">Chef Rafaél Rios (JB semifinalist)</span></div>
       <div class="row"><b>~$45–65</b> <span>for two</span></div>
-      <div class="order"><b>For two:</b> a 6-taco flight (al pastor w/ pineapple · carne asada · pollo) · esquites · fresh guac &amp; chips · a couple agua frescas</div>
-      <div class="review">"Elevated, authentic," tortillas pressed in-house. The taco bar everyone in NWA name-drops.</div>
+      <div class="order"><b>For two:</b> a 6-taco flight (al pastor w/ pineapple · carne asada · pollo) · esquites · fresh guac &amp; chips · agua frescas</div>
+      <div class="review">"Elevated, authentic," tortillas pressed in-house. The taco bar everyone name-drops.</div>
       <div class="preg">✓ Cooked-through; just skip the ceviche.</div>
-      <div class="btns">
-        <a class="btn call" href="tel:+14796576954">Call (479) 657-6954</a>
+      <div class="btns"><a class="btn call" href="tel:+14796576954">Call</a>
         <a class="btn" href="https://www.yeyosnwa.com/locations" target="_blank" rel="noopener">Order</a>
-        <a class="btn ig" href="https://www.instagram.com/yeyosnwa/" target="_blank" rel="noopener">📷</a>
-      </div>
+        <a class="btn ig" href="https://www.instagram.com/yeyosnwa/" target="_blank" rel="noopener">📷</a></div>
     </div>
 
-    <!-- TAVOLA TRATTORIA -->
     <div class="card" data-cat="cozy">
       <span class="ribbon">★ 4.4 · 931 REVIEWS</span>
-      <div class="top">
-        <div>
-          <p class="name">Tavola Trattoria</p>
-          <p class="cuisine">Italian / Mediterranean · Bentonville (~17 min)</p>
-        </div>
-        <span class="status pick">Pickup — call to confirm</span>
-      </div>
+      <div class="top"><div><p class="name">Tavola Trattoria</p><p class="cuisine">Italian / Mediterranean · Bentonville (~17 min)</p></div>
+        <span class="status pick">Pickup — call to confirm</span></div>
       <div class="tags"><span class="tag star">date-night must-try</span><span class="tag">wood-fired · long wine list</span></div>
       <div class="row"><b>~$55–75</b> <span>for two</span></div>
-      <div class="order"><b>For two:</b> share a wood-fired pizza + a pasta (cacio e pepe / bolognese) + a simple salad + tiramisu to split 🍰</div>
-      <div class="review">The most-loved Italian downtown (931 reviews) — handmade pasta, cozy bistro feel at home.</div>
-      <div class="preg">✓ Go cooked pasta/pizza; skip the cured-meat antipasti &amp; soft-cheese board.</div>
-      <div class="btns">
-        <a class="btn call" href="https://www.google.com/maps/search/?api=1&query=Tavola+Trattoria+Bentonville+AR" target="_blank" rel="noopener">Info · call · order</a>
-        <a class="btn" href="https://www.yelp.com/biz/tavola-trattoria-bentonville" target="_blank" rel="noopener">See the food</a>
-      </div>
+      <div class="order"><b>For two:</b> share a wood-fired pizza + a pasta (cacio e pepe / bolognese) + a salad + tiramisu to split 🍰</div>
+      <div class="review">Most-loved Italian downtown (931 reviews) — handmade pasta, cozy bistro feel at home.</div>
+      <div class="preg">✓ Go cooked pasta/pizza; skip cured-meat antipasti &amp; soft-cheese board.</div>
+      <div class="btns"><a class="btn call" href="https://www.google.com/maps/search/?api=1&query=Tavola+Trattoria+Bentonville+AR" target="_blank" rel="noopener">Info · call · order</a>
+        <a class="btn" href="https://www.yelp.com/biz/tavola-trattoria-bentonville" target="_blank" rel="noopener">See the food</a></div>
     </div>
 
-    <!-- SAFFRON -->
     <div class="card" data-cat="deliv cozy">
-      <div class="top">
-        <div>
-          <p class="name">Saffron Indian Cuisine</p>
-          <p class="cuisine">Indian · Rogers — our zip 72758 (~6 min)</p>
-        </div>
-        <span class="status deliv">Delivers · til 10 PM</span>
-      </div>
+      <div class="top"><div><p class="name">Saffron Indian Cuisine</p><p class="cuisine">Indian · Rogers — our zip 72758 (~6 min)</p></div>
+        <span class="status deliv">Delivers · til 10 PM</span></div>
       <div class="tags"><span class="tag star">must-try</span><span class="tag">closest to us</span><span class="tag">DoorDash · Uber</span></div>
       <div class="row"><b>~$45–60</b> <span>for two</span></div>
       <div class="order"><b>For two:</b> butter chicken + chicken tikka masala · saag paneer · garlic naan · samosas · gulab jamun</div>
       <div class="review">"Highest quality, freshest Indian in NWA." Warm, aromatic, easy on a queasy night.</div>
       <div class="preg">✓ Fully cooked; paneer is pasteurized. Safest pick — go mild on heat.</div>
-      <div class="btns">
-        <a class="btn call" href="tel:+14795537365">Call (479) 553-7365</a>
+      <div class="btns"><a class="btn call" href="tel:+14795537365">Call</a>
         <a class="btn" href="https://saffronrogers.com/" target="_blank" rel="noopener">Order online</a>
-        <a class="btn ig" href="https://www.instagram.com/saffronindiancuisinerogers/" target="_blank" rel="noopener">📷</a>
-      </div>
+        <a class="btn ig" href="https://www.instagram.com/saffronindiancuisinerogers/" target="_blank" rel="noopener">📷</a></div>
     </div>
 
-    <!-- OVEN & TAP -->
     <div class="card" data-cat="cozy">
       <span class="ribbon">★ 4.2 · 390 REVIEWS</span>
-      <div class="top">
-        <div>
-          <p class="name">Oven &amp; Tap</p>
-          <p class="cuisine">New American · Bentonville (~17 min)</p>
-        </div>
-        <span class="status pick">Pickup — call to confirm</span>
-      </div>
+      <div class="top"><div><p class="name">Oven &amp; Tap</p><p class="cuisine">New American · Bentonville (~17 min)</p></div>
+        <span class="status pick">Pickup — call to confirm</span></div>
       <div class="tags"><span class="tag star">date-night must-try</span><span class="tag">wood-fired small plates</span></div>
       <div class="row"><b>~$55–75</b> <span>for two</span></div>
       <div class="order"><b>For two:</b> 3–4 shareable plates (wood-fired veg · flatbread · a roasted protein) + a dessert — graze together</div>
       <div class="review">Downtown darling for shareable, seasonal small plates. The "let's split everything" date.</div>
       <div class="preg">✓ Pick the cooked plates; skip the charcuterie/raw board.</div>
-      <div class="btns">
-        <a class="btn call" href="https://www.google.com/maps/search/?api=1&query=Oven+and+Tap+Bentonville+AR" target="_blank" rel="noopener">Info · call · order</a>
-        <a class="btn" href="https://www.sirved.com/restaurant/bentonville-arkansas-usa/oven-and-tap/533446/menus" target="_blank" rel="noopener">Menu</a>
-      </div>
+      <div class="btns"><a class="btn call" href="https://www.google.com/maps/search/?api=1&query=Oven+and+Tap+Bentonville+AR" target="_blank" rel="noopener">Info · call · order</a>
+        <a class="btn" href="https://www.sirved.com/restaurant/bentonville-arkansas-usa/oven-and-tap/533446/menus" target="_blank" rel="noopener">Menu</a></div>
     </div>
 
-    <!-- TUSK & TROTTER -->
     <div class="card" data-cat="cozy">
       <span class="ribbon">★ 4.2 · 665 REVIEWS</span>
-      <div class="top">
-        <div>
-          <p class="name">Tusk &amp; Trotter</p>
-          <p class="cuisine">American brasserie · Bentonville (~17 min)</p>
-        </div>
-        <span class="status pick">Pickup — call to confirm</span>
-      </div>
+      <div class="top"><div><p class="name">Tusk &amp; Trotter</p><p class="cuisine">American brasserie · Bentonville (~17 min)</p></div>
+        <span class="status pick">Pickup — call to confirm</span></div>
       <div class="tags"><span class="tag star">local must-try</span><span class="tag">gourmet comfort</span></div>
       <div class="row"><b>~$50–70</b> <span>for two</span></div>
       <div class="order"><b>For two:</b> a shareable starter + two entrées (the Razorback / burger / shrimp &amp; grits) + a dessert to split</div>
       <div class="review">Bentonville staple — elevated Southern comfort, "gourmet at accessible prices."</div>
       <div class="preg">✓ Everything cooked-to-order; pick a well-done entrée.</div>
-      <div class="btns">
-        <a class="btn call" href="https://www.google.com/maps/search/?api=1&query=Tusk+and+Trotter+Bentonville+AR" target="_blank" rel="noopener">Info · call · order</a>
-        <a class="btn" href="https://www.yelp.com/biz/tusk-and-trotter-american-brasserie-bentonville" target="_blank" rel="noopener">See the food</a>
-      </div>
+      <div class="btns"><a class="btn call" href="https://www.google.com/maps/search/?api=1&query=Tusk+and+Trotter+Bentonville+AR" target="_blank" rel="noopener">Info · call · order</a>
+        <a class="btn" href="https://www.yelp.com/biz/tusk-and-trotter-american-brasserie-bentonville" target="_blank" rel="noopener">See the food</a></div>
     </div>
 
   </div>
+  <footer>
+    <p><b>My two:</b> 🥡 easiest + safest = <b>Saffron</b> (6 min, delivers) · 🌮 the "treat ourselves" = <b>Yeyo's</b> (delivers) · 🕯️ feel fancy at home = <b>Tavola</b> (call for pickup).</p>
+    <p><b>For a real sit-down night after the baby:</b> Conifer, The Hive (21c), The Preacher's Son, Junto — dine-in only, worth dressing up for.</p>
+  </footer>
+  </section>
+
+  <!-- ============ TAB 2: FESTIVALS & CARNIVALS ============ -->
+  <section class="tab-panel" id="fest" hidden>
+  <header>
+    <h1>🎡 NWA Festivals &amp; Carnivals</h1>
+    <p>This weekend → end of September · the whole family · 🎡 = real carnival/midway rides</p>
+    <span class="stamp">Pulled from NWA event calendars + Instagram/Facebook · confirm dates before you go</span>
+  </header>
+
+  <div class="month">🗓️ This Weekend · Jun 20–21</div>
+
+  <div class="ev"><div class="date"><div class="d">19–21</div><div class="m">Jun</div></div>
+    <div class="body"><p class="h">Bentonville Film Festival — closing weekend</p>
+      <p class="loc">Bentonville · The Momentary &amp; downtown · FREE outdoor screenings</p>
+      <p class="desc">Family films (Paw Patrol, Pinkfong/Baby Shark live), panels, fireworks finale Sat night.</p>
+      <a href="https://www.visitbentonville.com/event/bentonville-film-festival-2026/10031/" target="_blank" rel="noopener">Details ↗</a></div></div>
+
+  <div class="ev"><div class="date"><div class="d">20</div><div class="m">Jun</div></div>
+    <div class="body"><p class="h">NWA Juneteenth Celebration</p>
+      <p class="loc">Fayetteville · The Upper Ramble · FREE · 11a–3p</p>
+      <p class="desc">30th annual — live music, food, vendors, kids' activities.</p>
+      <a href="https://nwatravelguide.com/events-in-northwest-arkansas/" target="_blank" rel="noopener">Details ↗</a></div></div>
+
+  <div class="ev"><div class="date"><div class="d">20</div><div class="m">Jun</div></div>
+    <div class="body"><p class="h">Bentonville Kids Rave + Farmers Market</p>
+      <p class="loc">Bentonville · The Square (market 7:30a–1p) · Lawrence Plaza (rave 5–8p) · FREE</p>
+      <p class="desc">Saturday market in the morning, a kid dance party on the plaza in the evening.</p>
+      <a href="https://www.visitbentonville.com/events/" target="_blank" rel="noopener">Details ↗</a></div></div>
+
+  <div class="ev"><div class="date"><div class="d">20</div><div class="m">Jun</div></div>
+    <div class="body"><p class="h">Iron in the Ozarks Bike Show</p>
+      <p class="loc">Rogers · 2409 W Hudson Rd · 10a–4p</p>
+      <p class="desc">Custom motorcycle show, vendors, food.</p>
+      <a href="https://nwatravelguide.com/events-in-northwest-arkansas/" target="_blank" rel="noopener">Details ↗</a></div></div>
+
+  <div class="month">🗓️ Late June</div>
+
+  <div class="ev"><div class="date"><div class="d">24–27</div><div class="m">Jun</div></div>
+    <div class="body"><p class="h">Rodeo of the Ozarks</p>
+      <p class="loc">Springdale · Parsons Stadium · ticketed</p>
+      <p class="desc">One of the South's premier pro rodeos — bull riding, barrel racing, parade.</p>
+      <a href="https://expnwa.com/lifestyle/events" target="_blank" rel="noopener">Details ↗</a></div></div>
+
+  <div class="ev"><div class="date"><div class="d">26–28</div><div class="m">Jun</div></div>
+    <div class="body"><p class="h">NWA Pride Weekend</p>
+      <p class="loc">Fayetteville · Dickson St &amp; Upper Ramble · FREE festival</p>
+      <p class="desc">Arkansas' largest LGBTQ+ celebration — festival, parade, family-friendly daytime.</p>
+      <a href="https://expnwa.com/lifestyle/events" target="_blank" rel="noopener">Details ↗</a></div></div>
+
+  <div class="month">🗓️ July</div>
+
+  <div class="ev"><div class="date"><div class="d">3</div><div class="m">Jul</div></div>
+    <div class="body"><p class="h">First Friday — July</p>
+      <p class="loc">Bentonville · The Square · FREE · from 3p</p>
+      <p class="desc">Monthly walkable street festival — galleries, street performers, food trucks.</p>
+      <a href="https://downtownbentonville.org/events/calendar" target="_blank" rel="noopener">Details ↗</a></div></div>
+
+  <div class="ev"><div class="date"><div class="d">4</div><div class="m">Jul</div></div>
+    <div class="body"><p class="h">4th of July — fireworks across NWA</p>
+      <p class="loc">Bentonville · Rogers · Bella Vista · Springdale (4th at the Field, Arvest Ballpark) · Fayetteville (NWA Mall)</p>
+      <p class="desc">Pick your city — most are free, family fireworks shows.</p>
+      <a href="https://nwatravelguide.com/northwest-arkansas-4th-of-july-firework-celebrations/" target="_blank" rel="noopener">Details ↗</a></div></div>
+
+  <div class="ev"><div class="date"><div class="d">11</div><div class="m">Jul</div></div>
+    <div class="body"><p class="h">Ozarks 250 Block Party</p>
+      <p class="loc">Springdale · Shiloh Museum grounds</p>
+      <p class="desc">Community block party / celebration at the Shiloh Museum of Ozark History.</p>
+      <a href="https://www.axios.com/local/nw-arkansas/2026/05/20/northwest-arkansas-summer-event-guide-2026" target="_blank" rel="noopener">Details ↗</a></div></div>
+
+  <div class="month">🗓️ August</div>
+
+  <div class="ev carnival"><div class="date"><div class="d">4–8</div><div class="m">Aug</div></div>
+    <div class="body"><p class="h">🎡 Tontitown Grape Festival</p>
+      <p class="loc">Tontitown · St. Joseph's grounds · FREE admission · armbands $32–$37</p>
+      <p class="desc">126th annual — full carnival/midway, grape stomp, homemade Italian spaghetti dinners, arts &amp; crafts, live music. The big one.</p>
+      <a href="https://tontitowngrapefestival.com/schedule" target="_blank" rel="noopener">Schedule ↗</a></div></div>
+
+  <div class="ev"><div class="date"><div class="d">7</div><div class="m">Aug</div></div>
+    <div class="body"><p class="h">First Friday — August</p>
+      <p class="loc">Bentonville · The Square · FREE · from 3p</p>
+      <p class="desc">Downtown's monthly art + music + food street party.</p>
+      <a href="https://downtownbentonville.org/events/calendar" target="_blank" rel="noopener">Details ↗</a></div></div>
+
+  <div class="ev carnival"><div class="date"><div class="d">14–15</div><div class="m">Aug</div></div>
+    <div class="body"><p class="h">🎡 SOAR NWA Hot Air Balloon Festival</p>
+      <p class="loc">Bentonville · Benton County Fairgrounds · ticketed · 5–10p</p>
+      <p class="desc">Balloon glows, tethered balloon + helicopter rides, Kids Zone, circus performers, beer garden, live music.</p>
+      <a href="https://www.soarnwa.com/buy-tickets" target="_blank" rel="noopener">Tickets ↗</a></div></div>
+
+  <div class="ev carnival"><div class="date"><div class="d">25–29</div><div class="m">Aug</div></div>
+    <div class="body"><p class="h">🎡 Washington County Fair</p>
+      <p class="loc">Fayetteville · 2537 N McConnell Ave · paid · midway opens 5p (noon Sat)</p>
+      <p class="desc">Arkansas' largest county fair — full carnival midway, livestock, exhibits, food.</p>
+      <a href="https://www.mywashcofair.com/" target="_blank" rel="noopener">Details ↗</a></div></div>
+
+  <div class="month">🗓️ September</div>
+
+  <div class="ev"><div class="date"><div class="d">4</div><div class="m">Sep</div></div>
+    <div class="body"><p class="h">First Friday — September</p>
+      <p class="loc">Bentonville · The Square · FREE · from 3p</p>
+      <p class="desc">Late-summer installment of the downtown block party.</p>
+      <a href="https://downtownbentonville.org/events/calendar" target="_blank" rel="noopener">Details ↗</a></div></div>
+
+  <div class="ev carnival"><div class="date"><div class="d">~23–26</div><div class="m">Sep</div></div>
+    <div class="body"><p class="h">🎡 Benton County Fair <span style="color:var(--amber);font-weight:600;font-size:.8rem">· confirm dates</span></p>
+      <p class="loc">Bentonville · Benton County Fairgrounds, 7640 SW Regional Airport Blvd · $10–15</p>
+      <p class="desc">Our home-county fair — midway carnival rides, pageants, livestock, dog/horse shows, lawnmower pull. Exact 2026 dates not posted yet — check the site.</p>
+      <a href="https://bentoncountyfairar.org/" target="_blank" rel="noopener">Confirm dates ↗</a></div></div>
+
+  <div class="ev"><div class="date"><div class="d">30+</div><div class="m">Sep</div></div>
+    <div class="body"><p class="h">Bikes, Blues &amp; BBQ (Sep 30–Oct 3)</p>
+      <p class="loc">Fayetteville (Dickson St) + Rogers · FREE to attend</p>
+      <p class="desc">One of America's biggest motorcycle rallies — music, BBQ, vendors. Big adult crowd; family areas exist.</p>
+      <a href="https://bikesbluesandbbq.org/" target="_blank" rel="noopener">Details ↗</a></div></div>
+
+  <footer>
+    <p><b>🎡 The real carnivals with rides:</b> Tontitown Grape Festival (Aug 4–8) · SOAR balloons (Aug 14–15) · Washington County Fair (Aug 25–29) · Benton County Fair (late Sept). The Grape Festival is the classic kid-favorite midway.</p>
+    <p><b>Also worth a look later:</b> Vintage Market Days fall edition (Oct 9–11) · War Eagle Craft Fair (Oct 15–18) · Format Festival at The Momentary (late Sept/early Oct, dates TBA).</p>
+    <p><b>Heads-up:</b> dates/tickets change — tap a link to confirm before going. Benton County Fair's 2026 dates aren't posted yet. Built from NWA event calendars + Instagram/Facebook, synthesized in NotebookLM.</p>
+  </footer>
+  </section>
+
 </div>
 
-<footer>
-  <p><b>My two:</b> 🥡 easiest + safest = <b>Saffron</b> (6 min, delivers, gentle) · 🌮 the "treat ourselves" = <b>Yeyo's</b> (delivers) · 🕯️ if we want to feel fancy at home = <b>Tavola</b> (call for pickup).</p>
-  <p><b>For a real sit-down night once we've got a sitter / after the baby:</b> Conifer, The Hive (21c), The Preacher's Son, Junto — all dine-in only, all worth dressing up for.</p>
-  <p><b>Heads-up:</b> hours/availability change — tap Call before driving. Arkanseoul closes 8; the upscale spots may be dine-in-leaning, so confirm pickup. 💕</p>
-</footer>
-
 <script>
-  const chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('#grid .card');
+  // tab switching
+  const tabs=document.querySelectorAll('.tabbtn'),panels=document.querySelectorAll('.tab-panel');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active'));t.classList.add('active');
+    const id=t.dataset.tab;
+    panels.forEach(p=>{p.hidden=(p.id!==id);});
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+  // date-night chip filter (scoped to dine panel)
+  const chips=document.querySelectorAll('#dine .chip'),cards=document.querySelectorAll('#grid .card');
   chips.forEach(c=>c.addEventListener('click',()=>{
     chips.forEach(x=>x.classList.remove('active'));c.classList.add('active');
     const f=c.dataset.f;
