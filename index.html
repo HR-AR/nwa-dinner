@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Night In — Just Us Two (Fri Jun 19)</title>
+<style>
+  :root{
+    --bg:#100c10; --card:#1b151c; --card2:#241c26; --ink:#f6eef3; --mut:#b6a6b4;
+    --line:#352a37; --green:#4bd9a0; --amber:#ffb23e; --accent:#ff5d7d; --gold:#ffd27a;
+    --pill:#2a2030;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#241522 0%,var(--bg) 60%);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.45;padding:0 0 48px}
+  .wrap{max-width:880px;margin:0 auto;padding:22px 16px}
+  header h1{font-size:1.7rem;margin:0 0 4px;letter-spacing:-.02em}
+  header p{margin:2px 0;color:var(--mut);font-size:.92rem}
+  .stamp{display:inline-block;margin-top:9px;font-size:.78rem;color:var(--mut);
+    background:var(--pill);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  .chip{cursor:pointer;font-size:.82rem;color:var(--ink);background:var(--pill);
+    border:1px solid var(--line);padding:7px 13px;border-radius:999px;user-select:none}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+  @media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+    display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden}
+  .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .name{font-size:1.15rem;font-weight:700;letter-spacing:-.01em;margin:0}
+  .cuisine{color:var(--mut);font-size:.82rem;margin-top:2px}
+  .status{font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .deliv{background:rgba(75,217,160,.13);color:var(--green);border:1px solid rgba(75,217,160,.35)}
+  .pick{background:rgba(255,210,122,.12);color:var(--gold);border:1px solid rgba(255,210,122,.35)}
+  .soon{background:rgba(255,178,62,.13);color:var(--amber);border:1px solid rgba(255,178,62,.4)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:.7rem;color:var(--mut);background:var(--card2);border:1px solid var(--line);
+    padding:3px 8px;border-radius:6px}
+  .tag.star{color:#1a1116;background:var(--gold);border-color:var(--gold);font-weight:700}
+  .row{font-size:.9rem}.row b{color:var(--ink)}.row span{color:var(--mut)}
+  .order{font-size:.9rem;color:#e7d8e2;background:var(--card2);border-left:3px solid var(--accent);
+    padding:8px 11px;border-radius:8px}
+  .note{font-size:.8rem;color:var(--amber)}
+  .review{font-size:.82rem;color:var(--mut);font-style:italic}
+  .preg{font-size:.76rem;color:#bfe9cf}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .btn{flex:1 1 auto;text-align:center;text-decoration:none;font-size:.84rem;font-weight:600;
+    padding:10px 12px;border-radius:10px;border:1px solid var(--line);color:var(--ink);
+    background:var(--card2);min-width:84px}
+  .btn.call{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.ig{background:#2a2230;border-color:#54324a;color:#f6c9e6}
+  .ribbon{position:absolute;top:0;right:0;background:var(--gold);color:#1a1116;font-size:.66rem;
+    font-weight:800;padding:4px 12px;border-bottom-left-radius:10px;letter-spacing:.04em}
+  footer{max-width:880px;margin:26px auto 0;padding:14px 16px;color:var(--mut);font-size:.76rem;
+    border-top:1px solid var(--line)}
+  footer b{color:#e7d3e0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🍷 Date Night In — Just Us Two</h1>
+    <p>Friday, June 19 · pickup or delivery to 72758 · the must-trys, highest-rated · no kids, no cooking 💕</p>
+    <p>All cooked-to-order — we'll skip the raw bar / sushi / charcuterie for the bean. 🤰</p>
+    <span class="stamp">Highest-rated picks · ≤ 20 min from us · tap to order or call</span>
+  </header>
+
+  <div class="filters" id="filters">
+    <span class="chip active" data-f="all">All</span>
+    <span class="chip" data-f="deliv">🚗 Delivers</span>
+    <span class="chip" data-f="cozy">🕯️ Cozy / elevated</span>
+    <span class="chip" data-f="craving">🌮 Comfort craving</span>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <!-- ARKANSEOUL -->
+    <div class="card" data-cat="deliv craving">
+      <span class="ribbon">★ 4.6 · TOP RATED</span>
+      <div class="top">
+        <div>
+          <p class="name">Arkanseoul</p>
+          <p class="cuisine">Korean · Bentonville (~16 min)</p>
+        </div>
+        <span class="status soon">Closes 8 — order now</span>
+      </div>
+      <div class="tags"><span class="tag star">must-try</span><span class="tag">delivers (DoorDash)</span><span class="tag">"best fried chicken in NWA"</span></div>
+      <div class="row"><b>~$40–55</b> <span>for two</span></div>
+      <div class="order"><b>For two:</b> 1 Korean fried chicken (½ soy-garlic, ½ spicy) · 1 bulgogi rice bowl · pork mandu to share · house kimchi</div>
+      <div class="review">"Best fried chicken — of any kind — I've had in NWA." Crispy, glazed, addictive.</div>
+      <div class="preg">✓ Cooked-through. Keep the tteokbokki mild if you add it.</div>
+      <div class="btns">
+        <a class="btn call" href="tel:+14792509835">Call (479) 250-9835</a>
+        <a class="btn" href="https://www.doordash.com/store/arkanseoul-bentonville-29509651/" target="_blank" rel="noopener">DoorDash</a>
+        <a class="btn ig" href="https://www.instagram.com/arkanseoul/" target="_blank" rel="noopener">📷</a>
+      </div>
+    </div>
+
+    <!-- YEYO'S -->
+    <div class="card" data-cat="deliv cozy craving">
+      <span class="ribbon">★ 4.4 · JAMES BEARD</span>
+      <div class="top">
+        <div>
+          <p class="name">Yeyo's — El Alma de Mexico</p>
+          <p class="cuisine">Mexican · Bentonville 8th St Market (~17 min)</p>
+        </div>
+        <span class="status deliv">Delivers · til 10 PM</span>
+      </div>
+      <div class="tags"><span class="tag star">must-try</span><span class="tag">Chef Rafaél Rios (JB semifinalist)</span></div>
+      <div class="row"><b>~$45–65</b> <span>for two</span></div>
+      <div class="order"><b>For two:</b> a 6-taco flight (al pastor w/ pineapple · carne asada · pollo) · esquites · fresh guac &amp; chips · a couple agua frescas</div>
+      <div class="review">"Elevated, authentic," tortillas pressed in-house. The taco bar everyone in NWA name-drops.</div>
+      <div class="preg">✓ Cooked-through; just skip the ceviche.</div>
+      <div class="btns">
+        <a class="btn call" href="tel:+14796576954">Call (479) 657-6954</a>
+        <a class="btn" href="https://www.yeyosnwa.com/locations" target="_blank" rel="noopener">Order</a>
+        <a class="btn ig" href="https://www.instagram.com/yeyosnwa/" target="_blank" rel="noopener">📷</a>
+      </div>
+    </div>
+
+    <!-- TAVOLA TRATTORIA -->
+    <div class="card" data-cat="cozy">
+      <span class="ribbon">★ 4.4 · 931 REVIEWS</span>
+      <div class="top">
+        <div>
+          <p class="name">Tavola Trattoria</p>
+          <p class="cuisine">Italian / Mediterranean · Bentonville (~17 min)</p>
+        </div>
+        <span class="status pick">Pickup — call to confirm</span>
+      </div>
+      <div class="tags"><span class="tag star">date-night must-try</span><span class="tag">wood-fired · long wine list</span></div>
+      <div class="row"><b>~$55–75</b> <span>for two</span></div>
+      <div class="order"><b>For two:</b> share a wood-fired pizza + a pasta (cacio e pepe / bolognese) + a simple salad + tiramisu to split 🍰</div>
+      <div class="review">The most-loved Italian downtown (931 reviews) — handmade pasta, cozy bistro feel at home.</div>
+      <div class="preg">✓ Go cooked pasta/pizza; skip the cured-meat antipasti &amp; soft-cheese board.</div>
+      <div class="btns">
+        <a class="btn call" href="https://www.google.com/maps/search/?api=1&query=Tavola+Trattoria+Bentonville+AR" target="_blank" rel="noopener">Info · call · order</a>
+        <a class="btn" href="https://www.yelp.com/biz/tavola-trattoria-bentonville" target="_blank" rel="noopener">See the food</a>
+      </div>
+    </div>
+
+    <!-- SAFFRON -->
+    <div class="card" data-cat="deliv cozy">
+      <div class="top">
+        <div>
+          <p class="name">Saffron Indian Cuisine</p>
+          <p class="cuisine">Indian · Rogers — our zip 72758 (~6 min)</p>
+        </div>
+        <span class="status deliv">Delivers · til 10 PM</span>
+      </div>
+      <div class="tags"><span class="tag star">must-try</span><span class="tag">closest to us</span><span class="tag">DoorDash · Uber</span></div>
+      <div class="row"><b>~$45–60</b> <span>for two</span></div>
+      <div class="order"><b>For two:</b> butter chicken + chicken tikka masala · saag paneer · garlic naan · samosas · gulab jamun</div>
+      <div class="review">"Highest quality, freshest Indian in NWA." Warm, aromatic, easy on a queasy night.</div>
+      <div class="preg">✓ Fully cooked; paneer is pasteurized. Safest pick — go mild on heat.</div>
+      <div class="btns">
+        <a class="btn call" href="tel:+14795537365">Call (479) 553-7365</a>
+        <a class="btn" href="https://saffronrogers.com/" target="_blank" rel="noopener">Order online</a>
+        <a class="btn ig" href="https://www.instagram.com/saffronindiancuisinerogers/" target="_blank" rel="noopener">📷</a>
+      </div>
+    </div>
+
+    <!-- OVEN & TAP -->
+    <div class="card" data-cat="cozy">
+      <span class="ribbon">★ 4.2 · 390 REVIEWS</span>
+      <div class="top">
+        <div>
+          <p class="name">Oven &amp; Tap</p>
+          <p class="cuisine">New American · Bentonville (~17 min)</p>
+        </div>
+        <span class="status pick">Pickup — call to confirm</span>
+      </div>
+      <div class="tags"><span class="tag star">date-night must-try</span><span class="tag">wood-fired small plates</span></div>
+      <div class="row"><b>~$55–75</b> <span>for two</span></div>
+      <div class="order"><b>For two:</b> 3–4 shareable plates (wood-fired veg · flatbread · a roasted protein) + a dessert — graze together</div>
+      <div class="review">Downtown darling for shareable, seasonal small plates. The "let's split everything" date.</div>
+      <div class="preg">✓ Pick the cooked plates; skip the charcuterie/raw board.</div>
+      <div class="btns">
+        <a class="btn call" href="https://www.google.com/maps/search/?api=1&query=Oven+and+Tap+Bentonville+AR" target="_blank" rel="noopener">Info · call · order</a>
+        <a class="btn" href="https://www.sirved.com/restaurant/bentonville-arkansas-usa/oven-and-tap/533446/menus" target="_blank" rel="noopener">Menu</a>
+      </div>
+    </div>
+
+    <!-- TUSK & TROTTER -->
+    <div class="card" data-cat="cozy">
+      <span class="ribbon">★ 4.2 · 665 REVIEWS</span>
+      <div class="top">
+        <div>
+          <p class="name">Tusk &amp; Trotter</p>
+          <p class="cuisine">American brasserie · Bentonville (~17 min)</p>
+        </div>
+        <span class="status pick">Pickup — call to confirm</span>
+      </div>
+      <div class="tags"><span class="tag star">local must-try</span><span class="tag">gourmet comfort</span></div>
+      <div class="row"><b>~$50–70</b> <span>for two</span></div>
+      <div class="order"><b>For two:</b> a shareable starter + two entrées (the Razorback / burger / shrimp &amp; grits) + a dessert to split</div>
+      <div class="review">Bentonville staple — elevated Southern comfort, "gourmet at accessible prices."</div>
+      <div class="preg">✓ Everything cooked-to-order; pick a well-done entrée.</div>
+      <div class="btns">
+        <a class="btn call" href="https://www.google.com/maps/search/?api=1&query=Tusk+and+Trotter+Bentonville+AR" target="_blank" rel="noopener">Info · call · order</a>
+        <a class="btn" href="https://www.yelp.com/biz/tusk-and-trotter-american-brasserie-bentonville" target="_blank" rel="noopener">See the food</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p><b>My two:</b> 🥡 easiest + safest = <b>Saffron</b> (6 min, delivers, gentle) · 🌮 the "treat ourselves" = <b>Yeyo's</b> (delivers) · 🕯️ if we want to feel fancy at home = <b>Tavola</b> (call for pickup).</p>
+  <p><b>For a real sit-down night once we've got a sitter / after the baby:</b> Conifer, The Hive (21c), The Preacher's Son, Junto — all dine-in only, all worth dressing up for.</p>
+  <p><b>Heads-up:</b> hours/availability change — tap Call before driving. Arkanseoul closes 8; the upscale spots may be dine-in-leaning, so confirm pickup. 💕</p>
+</footer>
+
+<script>
+  const chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('#grid .card');
+  chips.forEach(c=>c.addEventListener('click',()=>{
+    chips.forEach(x=>x.classList.remove('active'));c.classList.add('active');
+    const f=c.dataset.f;
+    cards.forEach(card=>{card.style.display=(f==='all'||(card.dataset.cat||'').includes(f))?'flex':'none';});
+  }));
+</script>
+</body>
+</html>
